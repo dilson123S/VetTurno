@@ -1,0 +1,63 @@
+POST /api/auth/login  →  HTTP 200
+email = paula@example.com | contraseña omitida
+{
+  "token": "eyJhbGci…[oculto]"
+}
+
+GET /api/propietarios  →  HTTP 200
+[
+  {
+    "id": 1,
+    "nombre": "Ana Ríos",
+    "telefono": "3000000000",
+    "email": "ana@example.com"
+  }
+]
+
+GET /api/mascotas  →  HTTP 200
+[
+  {
+    "id": 1,
+    "nombre": "Luna",
+    "especie": "Perro",
+    "raza": "Criolla",
+    "propietarioId": 1,
+    "propietarioNombre": "Ana Ríos"
+  }
+]
+
+GET /api/veterinarios  →  HTTP 200
+[
+  {
+    "id": 1,
+    "nombre": "Andrés Pérez",
+    "especialidad": "Medicina general"
+  },
+  {
+    "id": 2,
+    "nombre": "Laura Ruiz",
+    "especialidad": "Dermatología"
+  }
+]
+
+GET /api/citas  →  HTTP 200
+[
+  {
+    "id": 2,
+    "fechaHora": "2027-01-13T09:00:00",
+    "motivo": "Revisión de piel",
+    "mascota": "Luna",
+    "propietario": "Ana Ríos",
+    "veterinario": "Laura Ruiz"
+  },
+  {
+    "id": 1,
+    "fechaHora": "2027-01-13T10:00:00",
+    "motivo": "Control",
+    "mascota": "Luna",
+    "propietario": "Ana Ríos",
+    "veterinario": "Andrés Pérez"
+  }
+]
+
+Las dos citas coinciden con la consulta anterior al reinicio.

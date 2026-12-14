@@ -1,0 +1,181 @@
+POST /api/auth/login  →  HTTP 200
+email = paula@example.com | contraseña omitida
+{
+  "token": "eyJhbGci…[oculto]"
+}
+
+POST /api/propietarios  →  HTTP 201
+{
+  "nombre": "Ana Ríos",
+  "telefono": "3000000000",
+  "email": "ana@example.com"
+}
+{
+  "id": 1,
+  "nombre": "Ana Ríos",
+  "telefono": "3000000000",
+  "email": "ana@example.com"
+}
+
+GET /api/propietarios  →  HTTP 200
+[
+  {
+    "id": 1,
+    "nombre": "Ana Ríos",
+    "telefono": "3000000000",
+    "email": "ana@example.com"
+  }
+]
+
+POST /api/mascotas  →  HTTP 201
+{
+  "nombre": "Luna",
+  "especie": "Perro",
+  "raza": "Criolla",
+  "propietarioId": 1
+}
+{
+  "id": 1,
+  "nombre": "Luna",
+  "especie": "Perro",
+  "raza": "Criolla",
+  "propietarioId": 1,
+  "propietarioNombre": "Ana Ríos"
+}
+
+GET /api/mascotas  →  HTTP 200
+[
+  {
+    "id": 1,
+    "nombre": "Luna",
+    "especie": "Perro",
+    "raza": "Criolla",
+    "propietarioId": 1,
+    "propietarioNombre": "Ana Ríos"
+  }
+]
+
+POST /api/mascotas  →  HTTP 400
+{
+  "nombre": "Nala",
+  "propietarioId": 999999,
+  "especie": "Gato"
+}
+{
+  "status": 400,
+  "mensaje": "El propietario no existe",
+  "errores": {},
+  "timestamp": "2026-12-14T15:17:38.4715582"
+}
+
+Filas en mascotas después del rechazo: 1
+
+GET /api/veterinarios  →  HTTP 200
+[
+  {
+    "id": 1,
+    "nombre": "Andrés Pérez",
+    "especialidad": "Medicina general"
+  },
+  {
+    "id": 2,
+    "nombre": "Laura Ruiz",
+    "especialidad": "Dermatología"
+  }
+]
+
+POST /api/citas  →  HTTP 201
+{
+  "fechaHora": "2027-01-13T10:00:00",
+  "motivo": "Control",
+  "mascotaId": 1,
+  "veterinarioId": 1
+}
+{
+  "id": 1,
+  "fechaHora": "2027-01-13T10:00:00",
+  "motivo": "Control",
+  "mascota": "Luna",
+  "propietario": "Ana Ríos",
+  "veterinario": "Andrés Pérez"
+}
+
+POST /api/citas  →  HTTP 400
+{
+  "fechaHora": "2020-03-03T09:00:00",
+  "motivo": "Control",
+  "mascotaId": 1,
+  "veterinarioId": 1
+}
+{
+  "status": 400,
+  "mensaje": "Datos inválidos",
+  "errores": {
+    "fechaHora": "La cita debe ser futura"
+  },
+  "timestamp": "2026-12-14T15:17:38.8237421"
+}
+
+POST /api/citas  →  HTTP 400
+{
+  "fechaHora": "2027-01-13T10:00:00",
+  "motivo": "Control",
+  "mascotaId": 1,
+  "veterinarioId": 1
+}
+{
+  "status": 400,
+  "mensaje": "El veterinario ya tiene una cita en ese horario",
+  "errores": {},
+  "timestamp": "2026-12-14T15:17:38.8709201"
+}
+
+Filas en citas después de ambos rechazos: 1
+
+POST /api/citas  →  HTTP 201
+{
+  "fechaHora": "2027-01-13T09:00:00",
+  "motivo": "Revisión de piel",
+  "mascotaId": 1,
+  "veterinarioId": 2
+}
+{
+  "id": 2,
+  "fechaHora": "2027-01-13T09:00:00",
+  "motivo": "Revisión de piel",
+  "mascota": "Luna",
+  "propietario": "Ana Ríos",
+  "veterinario": "Laura Ruiz"
+}
+
+GET /api/citas  →  HTTP 200
+[
+  {
+    "id": 2,
+    "fechaHora": "2027-01-13T09:00:00",
+    "motivo": "Revisión de piel",
+    "mascota": "Luna",
+    "propietario": "Ana Ríos",
+    "veterinario": "Laura Ruiz"
+  },
+  {
+    "id": 1,
+    "fechaHora": "2027-01-13T10:00:00",
+    "motivo": "Control",
+    "mascota": "Luna",
+    "propietario": "Ana Ríos",
+    "veterinario": "Andrés Pérez"
+  }
+]
+
+GET /api/citas/veterinario/1  →  HTTP 200
+[
+  {
+    "id": 1,
+    "fechaHora": "2027-01-13T10:00:00",
+    "motivo": "Control",
+    "mascota": "Luna",
+    "propietario": "Ana Ríos",
+    "veterinario": "Andrés Pérez"
+  }
+]

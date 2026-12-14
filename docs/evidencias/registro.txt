@@ -1,0 +1,94 @@
+POST /api/auth/register  →  HTTP 200
+email = paula@example.com | contraseña omitida
+{
+  "token": "eyJhbGci…[oculto]"
+}
+
+MySQL · correo, rol, prefijo de BCrypt y longitud del hash
+paula@example.com	USER	$2a$10$	60
+
+POST /api/auth/register  →  HTTP 400
+email = invalido | contraseña omitida
+{
+  "status": 400,
+  "mensaje": "Datos inválidos",
+  "errores": {
+    "email": "El correo no es válido",
+    "password": "La contraseña debe tener entre 8 y 72 caracteres"
+  },
+  "timestamp": "2026-12-14T15:17:28.44389"
+}
+
+POST /api/auth/login  →  HTTP 200
+email = paula@example.com | contraseña omitida
+{
+  "token": "eyJhbGci…[oculto]"
+}
+
+GET /api/citas  →  HTTP 401
+{
+  "status": 401,
+  "mensaje": "Se requiere un token válido",
+  "errores": {},
+  "timestamp": "2026-12-14T15:17:28.8742124"
+}
+
+POST /api/veterinarios  →  HTTP 403  (USER)
+{
+  "nombre": "Andrés Pérez",
+  "especialidad": "Medicina general"
+}
+{
+  "status": 403,
+  "mensaje": "No tienes permiso para esta operación",
+  "errores": {},
+  "timestamp": "2026-12-14T15:17:28.9638764"
+}
+
+POST /api/auth/register  →  HTTP 200
+email = marta@example.com | contraseña omitida
+{
+  "token": "eyJhbGci…[oculto]"
+}
+
+POST /api/auth/login  →  HTTP 200
+email = marta@example.com | contraseña omitida
+{
+  "token": "eyJhbGci…[oculto]"
+}
+
+POST /api/veterinarios  →  HTTP 201  (ADMIN)
+{
+  "nombre": "Andrés Pérez",
+  "especialidad": "Medicina general"
+}
+{
+  "id": 1,
+  "nombre": "Andrés Pérez",
+  "especialidad": "Medicina general"
+}
+
+POST /api/veterinarios  →  HTTP 201  (ADMIN)
+{
+  "nombre": "Laura Ruiz",
+  "especialidad": "Dermatología"
+}
+{
+  "id": 2,
+  "nombre": "Laura Ruiz",
+  "especialidad": "Dermatología"
+}
+
+GET /api/veterinarios  →  HTTP 200
+[
+  {
+    "id": 1,
+    "nombre": "Andrés Pérez",
+    "especialidad": "Medicina general"
+  },
+  {
+    "id": 2,
+    "nombre": "Laura Ruiz",
+    "especialidad": "Dermatología"
+  }
+]
