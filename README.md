@@ -94,4 +94,4 @@ Spring Security revisa el JWT en cada petición antes de llegar al controlador. 
 
 ## Uso de IA
 
-Codex ayudó a implementar las capas, configurar JWT y preparar las pruebas. Se verificaron los permisos con dos cuentas, las relaciones en MySQL y la persistencia de la agenda desde Swagger después de reiniciar.
+Se usó IA para implementar la API, configurar JWT y preparar las pruebas. Se comprobaron los permisos con dos cuentas, las relaciones en MySQL y la persistencia de las citas después de reiniciar el servidor.
