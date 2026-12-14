@@ -84,4 +84,4 @@ Con Spring Boot 4.1.0, los controladores validan los DTO y los servicios aplican
 
 JPA define las relaciones, Hibernate genera el SQL y `JpaRepository` permite consultar y guardar registros. Cada mascota referencia a su propietario. Cada cita referencia a la mascota y al veterinario.
 
-**Uso de IA.** Se utilizó en la implementación y las pruebas. Se verificaron roles, relaciones y persistencia en MySQL.
+Se consultó a la IA para implementar la API y definir los permisos por rol. La misma petición a `POST /api/veterinarios` devolvió 403 con `USER` y 201 con `ADMIN`.
